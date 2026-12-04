@@ -182,7 +182,7 @@ skill 侧只存放规范（只读）：
 
 ### C-7 规范归 skill，产物归工程工作路径
 
-- skill 目录只存放规范：`constitution.md` 与 `steps/NN-<step>/spec.md`、`steps/NN-<step>/rules.md`；skill 内不得写入任何产物（与 C-9 一致）；
+- skill 目录只存放规范：`constitution.md`、`README.md`、`steps/NN-<step>/` 下的 `spec.md` 与 `rules.md`（含子步骤的 `subspec.md`、`subrule.md`）、`utils/` 下的校验工具；skill 内不得写入任何设计产物（与 C-9 一致）；
 - 所有产物（草稿、脚本、数据、日志、截图、报告、导出物）必须写入工程工作路径下的同名步骤目录 `steps/NN-<step>/`，该目录即术语中的**产物目录**；
 - 禁止写入 skill 目录、工程工作路径的根、临时目录后失联，或写到其它步骤的产物目录；
 - 引用前序步骤的产物时只读引用其路径，不得复制副本；
@@ -374,6 +374,7 @@ skill 侧只存放规范（只读）：
 | 1.33.0 | — | 新增 utils/collision_check.py（AABB+SAT）、网表规范 NETLIST-FORMAT.md；各规则文件增加独立可执行要求 |
 | 1.34.0 | — | 明确产物路径解析约定：子步骤产出统一落在步骤产物目录下 |
 | 1.35.0 | — | 新增步骤 07 原理图设计（布局/命名/连线表/脚本校验）；06 只保留连接与网表 |
+| 1.36.0 | — | 新增 README；C-7 根目录白名单加入 README.md 与 utils/ |
 
 
 
