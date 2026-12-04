@@ -13,7 +13,27 @@
 - 不做 PCB、不做版面排版；
 - 不更换步骤 03 选定的器件。
 
-## 目录结构
+## 结构
+
+本步骤分为六个**编号子步骤**，每个子步骤拥有独立文件夹、独立规范 `subspec.md` 与独立规则 `subrule.md`。
+
+### skill 侧（规范，只读）
+
+```
+steps/05-peripheral-design/
++-- spec.md                 本步骤总规范
++-- rules.md                本步骤总规则
++-- 5.1-subrule/
+|   +-- subspec.md          子步骤规范
+|   +-- subrule.md          子步骤规则
++-- 5.2-rule-review/
++-- 5.3-retrieval/
++-- 5.4-gap-check/
++-- 5.5-design/
++-- 5.6-subcheck/
+```
+
+### 工程侧（产物，可写）
 
 ```
 steps/05-peripheral-design/
@@ -22,12 +42,12 @@ steps/05-peripheral-design/
 +-- search-index.md            已整理文件的检索索引
 +-- modules/
 |   +-- <模块名>/
-|       +-- subrule.md         该子模块需遵守的规则
-|       +-- rule-review.md     规则审核结果
-|       +-- search-log.md      检索记录与缺失判定
-|       +-- design.md          计算与选值
-|       +-- check-report.md    子模块检查报告
-+-- 05-peripheral-design.md    汇总文档
+|       +-- subrule.md         本模块规则（5.1 产出）
+|       +-- rule-review.md     本模块规则审核（5.2 产出）
+|       +-- search-log.md      检索与缺失判定（5.3、5.4 产出）
+|       +-- design.md          计算与选值（5.5 产出）
+|       +-- check-report.md    模块自检（5.6 产出）
++-- 05-peripheral-design.md    全部模块汇总
 ```
 
 ## 前置检查环节
@@ -69,24 +89,32 @@ steps/05-peripheral-design/
 ### 总流程
 
 1. 按步骤 02 的模块清单建立 `modules/<模块名>/` 子目录，一个模块一个目录；
-2. 对每个模块**依次执行统一子流程 S1 - S6**，不得跳步、不得合并；
+2. 对每个模块**依次执行统一子流程 5.1 - 5.6**，不得跳步、不得合并；
 3. 全部模块完成后汇总为 `05-peripheral-design.md`。
 
 ### 子模块统一子流程
 
-#### S1 制定 subrule（该子模块的规则）
+每个模块都必须依次执行 5.1 - 5.6 六个子步骤；每个子步骤的规范与规则分别见其目录下的 `subspec.md` 与 `subrule.md`，必须遵守。
+
+#### 5.1 制定 subrule（该子模块的规则）
+
+> 规范：`5.1-subrule/subspec.md`；规则：`5.1-subrule/subrule.md`
 
 - 参考本大步骤 `spec.md` 与 `rules.md` 的结构，为本子模块写 `subrule.md`；
 - 内容至少包含：适用范围（本模块）、硬性规则、建议规则、明确不做什么；
 - 规则必须针对本模块的具体约束（如该模块的电压域、电流等级、保护要求），不得照抄大步骤全文。
 
-#### S2 审核 subrule
+#### 5.2 审核 subrule
+
+> 规范：`5.2-rule-review/subspec.md`；规则：`5.2-rule-review/subrule.md`
 
 - 对 `subrule.md` 做规则审核，结果写入 `rule-review.md`；
 - 审核项至少包含：是否可判定、是否覆盖本大步骤的硬性约束、是否与宪章冲突、是否与其它模块重复或矛盾；
-- 审核结论只能是**通过**或**修订**；判为修订时必须重写 subrule 并复审，未通过不得进入 S3。
+- 审核结论只能是**通过**或**修订**；判为修订时必须重写 subrule 并复审，未通过不得进入 5.3。
 
-#### S3 检索与定位（只读整理后文件）
+#### 5.3 检索与定位（只读整理后文件）
+
+> 规范：`5.3-retrieval/subspec.md`；规则：`5.3-retrieval/subrule.md`
 
 - 需要的信息优先从**已整理文件**中检索，不读取完整原始文件；
 - 检索对象限于 `search-index.md` 登记的文件：`03-tech-research.md`、`03-module-design.md`、`03-selection.md`、`04-chip-summary.md`、`04-doc-index.md`；
@@ -94,16 +122,20 @@ steps/05-peripheral-design/
 - 原始拷贝目录 `02-raw/` 与数据手册原文**不作为首选检索对象**；确需回查原文时，必须在 `search-log.md` 中记录理由与定位到的页码；
 - 检索过程写入 `search-log.md`：查询词、检索文件、命中位置（章节或行）、采用的片段、未命中的需求项。
 
-#### S4 缺失判定与返工触发
+#### 5.4 缺失判定与返工触发
+
+> 规范：`5.4-gap-check/subspec.md`；规则：`5.4-gap-check/subrule.md`
 
 - 检索未命中时，**先判定已有文件是否确实包含所需内容**：
   1. 更换检索词、同义词、引脚号或参数名重试；
   2. 按 `search-index.md` 确认该内容本应属于哪个文件；
 - 若确认已有整理文件**不包含**所需内容，则触发返工：指明缺失内容所属的上游步骤与根因步骤，按宪章 C-4 从根因步骤返工补充；
 - **禁止**凭记忆或推测补全缺失内容；禁止用未经整理的文件直接填充；
-- 返工后必须回到 S3 重新检索，不得跳过。
+- 返工后必须回到 5.3 重新检索，不得跳过。
 
-#### S5 设计计算与选值
+#### 5.5 设计计算与选值
+
+> 规范：`5.5-design/subspec.md`；规则：`5.5-design/subrule.md`
 
 - 依据检索到的芯片文档信息（引脚、电气参数、典型应用）确定每个边缘器件取值；
 - 计算必须给出：公式或规则来源、代入数值、计算过程、结果、选用的标准值；
@@ -111,7 +143,9 @@ steps/05-peripheral-design/
 - 每条结论标注依据：命中的整理文件与位置，或资料来源编号；
 - 设计内容写入 `modules/<模块名>/design.md`。
 
-#### S6 子模块检查
+#### 5.6 子模块检查
+
+> 规范：`5.6-subcheck/subspec.md`；规则：`5.6-subcheck/subrule.md`
 
 - 对本模块产物执行检查，结论写入 `modules/<模块名>/check-report.md`；
 - 检查项至少包含：相关性、本模块覆盖完整性、无关内容、宪章与规则（含 subrule）遵循核对；
@@ -120,8 +154,8 @@ steps/05-peripheral-design/
 ### 子 agent 代理
 
 - 每个模块可交由子 agent 独立处理；
-- 子 agent 必须完整执行 S1 - S6，并产出全部五个文件（subrule、rule-review、search-log、design、check-report）；
-- 子 agent 不得跳过 S1/S2 直接设计，不得省略检索记录；
+- 子 agent 必须完整执行 5.1 - 5.6，并产出全部五个文件（subrule、rule-review、search-log、design、check-report）；
+- 子 agent 不得跳过 5.1/5.2 直接设计，不得省略检索记录；
 - 子 agent 的输出由主流程汇总检查，发现缺失按返工处理。
 
 ### 产出
@@ -163,7 +197,7 @@ steps/05-peripheral-design/
 
 ### 检查 2 全局覆盖性与子流程合规检验
 
-- 检验每个模块是否都执行了完整 S1 - S6，五个文件是否齐备；
+- 检验每个模块是否都执行了完整 5.1 - 5.6，五个文件是否齐备；
 - 检验 subrule 是否经过审核且结论为通过；
 - 检验 `search-log.md` 是否记录了检索对象、查询词、命中位置，且未整份读取原始文件；
 - 检验检索缺失时是否触发返工并指明根因步骤；
@@ -210,3 +244,6 @@ steps/05-peripheral-design/
 ## 退出条件
 
 `check-report.md` 结论为通过，且（如人工要求）人工审核通过，方可进入步骤 06。判为返工时按宪章 C-5 回到根因环节重做。
+
+
+
