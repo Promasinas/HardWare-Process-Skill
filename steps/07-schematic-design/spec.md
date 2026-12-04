@@ -72,6 +72,8 @@ steps/07-schematic-design/
 | R9 | 模块间余量 <80 或模块与图框边缘 <60 | 7.7 记录 |
 | R10 | 丝印方向不在 8 方向之内、或遮挡器件/互相重叠 | 丝印脚本 |
 | R11 | 缺少参考依据的配置电阻取值（M50） | 产物比对 |
+| R12 | 就近元件使用网络标签而非直连导线 | `connection_audit.py` |
+| R13 | 电源/地使用普通标签，或缺少对应符号 | `connection_audit.py` |
 
 ### 返工层级
 
@@ -155,6 +157,25 @@ steps/07-schematic-design/
 - 可参考已有案例：同一项目中相似功能采用同一命名风格；
 - 命名规则详见步骤 05 `5.3-netlist/NETLIST-FORMAT.md` 第三节。
 
+## 器件连接方式表（校验主目标）
+
+所有连接必须逐条登记方式，作为**校核的第一对象**：
+
+| 列 | 取值 | 说明 |
+| --- | --- | --- |
+| net | 网络名 | 与合并网表一致 |
+| from | 器件位号:引脚 | 起始端 |
+| to | 器件位号:引脚 或 空 | 目标端；电源/地符号连接时为空 |
+| method | `wire` / `label` / `power_symbol` / `ground_symbol` | 连接方式 |
+| adjacent | true / false | 是否属于就近直连元件 |
+
+### 判定规则
+
+- `adjacent=true` 的连接**必须** `method=wire`，出现 `label` 即违规；
+- 电源网络**必须** `method=power_symbol`，出现 `label` 即违规；
+- 地网络**必须** `method=ground_symbol`，出现 `label` 即违规；
+- 每个电源/地网络至少有一个对应符号；
+- 由 `utils/connection_audit.py` 自动校验，结论以脚本输出为准。
 ## 连线表征表
 
 连线必须以表格完整表征，每根导线一行：
@@ -359,6 +380,8 @@ steps/07-schematic-design/
 ## 退出条件
 
 `check-report.md` 结论为通过，且（如人工要求）人工审核通过，即完成本 skill 的原理图设计流程。
+
+
 
 
 

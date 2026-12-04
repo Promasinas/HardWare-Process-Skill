@@ -1,0 +1,9 @@
+﻿{
+  "power_nets": ["VBUS"],
+  "ground_nets": ["GND"],
+  "connections": [
+    {"net": "PROG", "from": "U1:2", "to": "R1:2", "method": "label", "adjacent": true},
+    {"net": "VBUS", "from": "U1:4", "to": null, "method": "label", "adjacent": false},
+    {"net": "GND", "from": "U1:3", "to": null, "method": "label", "adjacent": false}
+  ]
+}

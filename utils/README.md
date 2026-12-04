@@ -145,3 +145,16 @@ python utils/silkscreen_check.py silk.json --margin 40 --frame-margin 20
 ```
 
 `ok` 为 true 且 `unchecked` 为空才可判通过。
+
+## connection_audit.py
+
+器件连接方式审核，是步骤 07 校核的第一对象。
+
+| 判定 | 说明 |
+| --- | --- |
+| 就近直连用标签 | `adjacent=true` 但 `method=label` → 违规 |
+| 电源用标签 | 电源网络 `method=label` → 违规 |
+| 地用标签 | 地网络 `method=label` → 违规 |
+| 缺符号 | 电源/地网络没有对应符号 → 违规 |
+
+输入示例见 `utils/sample_connections.json`；`ok` 为 true 才可判通过。
