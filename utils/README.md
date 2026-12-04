@@ -71,3 +71,39 @@ python utils/collision_check.py boxes.json --margin 40 --mode both
 
 - 步骤 06 的排版校验必须调用本工具，结果作为结构化证据写入产物；
 - agent 的目视判断只能作为辅助，不得替代工具结论（见宪章 C-15）。
+
+## layout_check.py
+
+原理图版面精细化校验，在 `collision_check.py` 之上增加图框与禁入区判定。
+
+### 检查项
+
+| 检查 | 说明 |
+| --- | --- |
+| 越框 | 器件包围盒是否超出图框 `0..width x 0..height` |
+| 标题栏禁入区 | 器件是否进入右下角禁入区（参数由输入给出） |
+| 碰撞 | 复用 AABB 初筛 + SAT 精分析 |
+| 最小间距 | 输出全场器件的最小间距，便于判断可读性 |
+
+### 输入格式
+
+```json
+{
+  "frame": {"width": 1170, "height": 825,
+            "titleBlockKeepOut": {"xFrom": 910, "yFrom": 735}},
+  "components": [
+    {"id": "U1", "x": 100, "y": 200, "w": 90, "h": 50, "rotation": 0}
+  ]
+}
+```
+
+### 用法示例
+
+```bash
+python utils/layout_check.py layout.json --margin 40
+```
+
+### 判定规则
+
+- `ok` 为 `true` 当且仅当无碰撞、无越框、无禁入区侵入、`unchecked` 为空；
+- 步骤 07 的布局校验必须调用本工具，结论以工具输出为准。

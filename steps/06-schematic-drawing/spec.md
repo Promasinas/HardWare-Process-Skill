@@ -22,8 +22,7 @@ steps/06-schematic-drawing/
 +-- 6.2-connection-parts/
 +-- 6.3-netlist-merge/
 +-- 6.4-netlist-check/
-+-- 6.5-drawing/
-+-- 6.6-final-check/
++-- 6.5-final-check/
 ```
 
 ### 工程侧（产物，可写）
@@ -37,23 +36,16 @@ steps/06-schematic-drawing/
 +-- netlist-merge-log.md               6.3 产出（增量修改记录）
 +-- netlist-diff.md                    6.3 产出（相对步骤 05 的差异）
 +-- netlist-check.md                   6.4 产出
-+-- 01-symbol-map.md                   6.5 产出
-+-- 02-placement.md                    6.5 产出（实时更新）
-+-- 03-connection-log.md               6.5 产出
-+-- 04-netlist-compare.md              6.5 产出
-+-- 05-layout-check.md                 6.5 产出
-+-- check-report.md                    6.6 产出
++-- check-report.md                    6.5 产出
 ```
 
-## 程序化校验
+## 校验方式
 
-排版校验不得仅依赖 agent 目视，必须调用 skill 自带的 `utils/collision_check.py`：
+本步骤的校验以**网表结构**为主，全部可编程判定：
 
-- 从画布读取各器件包围盒（`getGeometry` 的 bodyBBox），导出为 JSON；
-- 调用工具做两阶段检测：**AABB 初筛**排除明显不相交，**SAT 精分析**排除假阳性并给出真实最小重叠量；
-- 可用 `--margin` 指定安全间距（建议不小于 40 单位，约 10mm）；
-- 结果写入 `06-collision-report.json`，`ok` 为 true 且 `unchecked` 为空才可判通过。
-
+- 用 `netlist-diff.md` 校验是否在基线之上增量修改；
+- 用 `netlist-check.md` 校验引脚覆盖、网络有效性、命名一致性；
+- 原理图的版面与连线校验移至步骤 07，由 `utils/layout_check.py` 完成。
 ## 网表增量原则
 
 
@@ -136,20 +128,11 @@ steps/06-schematic-drawing/
 - 校验新增器件是否都在网表中、跨模块连接是否都有接口表依据；
 - 产出 `netlist-check.md`。
 
-### 6.5 原理图绘制
+### 6.5 终检
 
-- 器件符号确认：标准器件用嘉立创标准符号；非标准器件检索合适型号；
-- 器件放置：就近原则，放不下则独立分组放于主要器件周围并用网络标签连接；
-- 参数与封装：按规格设置，封装默认 0603，人工指定优先；
-- 连接绘制：严格按 `merged-netlist.csv` 逐网络连线，跨区用网络标签，NC 不连；
-- 实时更新 `02-placement.md` 与 `03-connection-log.md`。
-
-### 6.6 一致性与版面校验
-
-- 用 `sch_Netlist.getNetlist` 与 `merged-netlist.csv` 逐网络比对；
-- 校验重叠、越框、标题栏禁入区、图框完整；
-- 产出 `04-netlist-compare.md`、`05-layout-check.md` 与步骤级 `check-report.md`。
-
+- 汇总前四个子步骤的产物，做步骤级四项检查；
+- 产出 `check-report.md`；
+- 绘制工作移交步骤 07。
 ## 执行验收标准
 
 - E1 6.1 的连接规则已完成审核且结论为通过
@@ -157,11 +140,7 @@ steps/06-schematic-drawing/
 - E3 6.3 以步骤 05 网表为基线增量修改，未重写；变更记录与差异齐备
 - E4 跨模块连接全部补全且均有接口表依据
 - E5 6.4 网表自检通过，问题已修正并记录
-- E6 6.5 绘制结果与 `merged-netlist.csv` 逐网络一致，NC 引脚未连
-- E7 6.5 版面合规：`collision_check.py` 返回 ok 且 unchecked 为空、无越框、未进入标题栏禁入区、图框完整
-- E8 6.5 符号合规：标准器件用系统库符号，非标准器件已检索到合适型号
-- E9 6.5 参数与封装合规：按规格设置，封装默认 0603，人工指定已记录
-- E10 未进行 PCB 设计，越界内容已移除
+- E6 未进行原理图绘制与 PCB（绘制属步骤 07），越界内容已移除
 ## 检查环节
 
 检查必须按下列顺序执行，不得跳序、不得合并：
@@ -207,7 +186,7 @@ steps/06-schematic-drawing/
 
 - V1 四项检查均按序执行，且每项均有判定与证据引用
 - V2 结论只能是通过或返工；返工须列根因步骤与整改要求
-- V3 检查范围覆盖执行验收标准 E1 - E10 与各子步骤的验收标准
+- V3 检查范围覆盖执行验收标准 E1 - E6 与各子步骤的验收标准
 - V4 返工起点只能是根因步骤
 - V5 建议规则逐条覆盖
 - V6 本步骤记录符合宪章 C-14
@@ -217,6 +196,10 @@ steps/06-schematic-drawing/
 ## 退出条件
 
 `check-report.md` 结论为通过，且（如人工要求）人工审核通过，方可进入步骤 07。
+
+
+
+
 
 
 
