@@ -493,3 +493,4 @@ steps/07-schematic-design/
 ## 退出条件
 
 `check-report.md` 结论为通过，且（如人工要求）人工审核通过，即完成本 skill 的原理图设计流程。
+

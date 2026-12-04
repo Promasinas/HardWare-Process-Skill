@@ -145,6 +145,11 @@
 - M110 电源与地禁止使用网络标签，只能使用电源/地符号；
 - M111 所有坐标必须落在 20 单位栅格上，尺寸必须标注单位（单位/mm/mil），换算错误判返工；
 
+- M112 图框由图页 `titleBlockData` 定义，禁止通过放置/删除 `Drawing-Symbol_A4` 器件来开关图框；
+- M113 设计阶段必须用 `modifySchematicPageTitleBlock` 把 `Border` 与 `Title Block` 设为 `{showTitle:false, showValue:false}` 隐藏图框，7.7 完成后再设回 true；
+- M114 布局坐标必须相对图页内区（扣除 Blade Width 与内边距）定位，并整体避让标题栏所在角落；
+- M115 调用 `modifySchematicPageTitleBlock` 时必须同时传 showTitle 与 showValue，缺一报参数错误；
+
 ## 可删除对象
 
 本步骤只能删除下列对象；其余一律不得删除，需要变更时按宪章 C-4 返工。
@@ -168,6 +173,7 @@
 - S8 连线表建议按模块分组记录，便于核对接口闭合；
 - S9 布局脚本建议先用 `--margin 0` 校验真实重叠，再用 `--margin 40` 观察间距分布（就近元件允许小于 40）；
 - S10 问题日志建议按严重程度分级。
+
 
 
 
