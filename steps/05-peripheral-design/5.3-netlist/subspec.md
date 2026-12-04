@@ -13,6 +13,7 @@
 - `modules/<模块名>/subrule.md`：本模块规则
 - `modules/<模块名>/type-spec.md`：周围器件位号、数量与所属主要器件
 - `search-index.md` 登记的整理文件
+- 同目录 NETLIST-FORMAT.md：网表字段、命名、类型与有效性规范（规范性定义）
 
 ### 约束信息
 
@@ -44,6 +45,8 @@
 - A7 跨模块网络未写入 `netlist.csv`，已全部登记到 `cross-module-pending.md` 并注明本模块侧引脚与目标模块
 - A8 每条连接可追溯到环节 1 或 2 的依据
 - A9 `netlist-check.md` 记录校验项、问题与修正
+
+
 
 
 

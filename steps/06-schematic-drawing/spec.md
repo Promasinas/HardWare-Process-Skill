@@ -45,7 +45,17 @@ steps/06-schematic-drawing/
 +-- check-report.md                    6.6 产出
 ```
 
+## 程序化校验
+
+排版校验不得仅依赖 agent 目视，必须调用 skill 自带的 `utils/collision_check.py`：
+
+- 从画布读取各器件包围盒（`getGeometry` 的 bodyBBox），导出为 JSON；
+- 调用工具做两阶段检测：**AABB 初筛**排除明显不相交，**SAT 精分析**排除假阳性并给出真实最小重叠量；
+- 可用 `--margin` 指定安全间距（建议不小于 40 单位，约 10mm）；
+- 结果写入 `06-collision-report.json`，`ok` 为 true 且 `unchecked` 为空才可判通过。
+
 ## 网表增量原则
+
 
 本步骤**不得重写**步骤 05 的模块网表，必须在其基础上增量修改：
 
@@ -148,7 +158,7 @@ steps/06-schematic-drawing/
 - E4 跨模块连接全部补全且均有接口表依据
 - E5 6.4 网表自检通过，问题已修正并记录
 - E6 6.5 绘制结果与 `merged-netlist.csv` 逐网络一致，NC 引脚未连
-- E7 6.5 版面合规：无重叠、无越框、未进入标题栏禁入区、图框完整
+- E7 6.5 版面合规：`collision_check.py` 返回 ok 且 unchecked 为空、无越框、未进入标题栏禁入区、图框完整
 - E8 6.5 符号合规：标准器件用系统库符号，非标准器件已检索到合适型号
 - E9 6.5 参数与封装合规：按规格设置，封装默认 0603，人工指定已记录
 - E10 未进行 PCB 设计，越界内容已移除
@@ -207,5 +217,6 @@ steps/06-schematic-drawing/
 ## 退出条件
 
 `check-report.md` 结论为通过，且（如人工要求）人工审核通过，方可进入步骤 07。
+
 
 
