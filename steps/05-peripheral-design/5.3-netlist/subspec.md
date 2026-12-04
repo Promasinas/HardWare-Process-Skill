@@ -22,7 +22,7 @@
 - `subrule.md`：模块级硬性约束
 - 步骤 02 接口表：总线类型、方向、电压域约束
 
-> 本子步骤产出统一写入：`<工程工作路径>/steps/05-peripheral-design/modules/<模块名>/`（见宪章 C-7）。
+> 本子步骤产出统一写入**本步骤产物目录**下的 `<工程工作路径>/steps/05-peripheral-design/modules/<模块名>/`（见宪章 C-7）。
 
 ## 产出
 
@@ -44,6 +44,7 @@
 - A7 跨模块网络未写入 `netlist.csv`，已全部登记到 `cross-module-pending.md` 并注明本模块侧引脚与目标模块
 - A8 每条连接可追溯到环节 1 或 2 的依据
 - A9 `netlist-check.md` 记录校验项、问题与修正
+
 
 
 

@@ -18,7 +18,7 @@
 - 步骤 06 `rules.md`
 - 图框保留与标题栏禁入区参数
 
-> 本子步骤产出统一写入：`<工程工作路径>/steps/06-schematic-drawing/`（见宪章 C-7）。
+> 本子步骤产出统一写入**本步骤产物目录**下的 `<工程工作路径>/steps/06-schematic-drawing/`（见宪章 C-7）。
 
 ## 产出
 
@@ -36,4 +36,5 @@
 - A4 连接严格按 `merged-netlist.csv`，NC 引脚不连
 - A5 EDA 网表与 `merged-netlist.csv` 逐网络一致，差异已解释
 - A6 无重叠、无越框、未进入标题栏禁入区、图框完整
+
 
