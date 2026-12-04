@@ -147,15 +147,26 @@ steps/05-peripheral-design/
 3. **器件类型与工艺确定**：每个周围器件给出所属主要器件（位号与型号）、器件类别、推荐工艺或介质（如陶瓷 X7R/NP0、铝电解、钽电容、薄膜、厚膜/金属膜电阻等）、参数标称值、推荐误差范围、数量、封装建议、作用、工艺选择理由；参数须有来源，误差须有依据；
 4. **文档输出**：结果写入 `modules/<模块名>/type-spec.md`，逐器件列出并标注来源。本步骤不指定具体型号或料号。
 
-#### 5.3 模块自检
+#### 5.3 模块内部网表
 
-> 规范：`5.3-subcheck/subspec.md`；规则：`5.3-subcheck/subrule.md`
+> 规范：`5.3-netlist/subspec.md`；规则：`5.3-netlist/subrule.md`
+
+同一步骤内按序执行四个环节：
+
+1. **连接建模**：依据本模块接口与芯片引脚功能列出连接草案，标注来源；
+2. **检索与引用**：从芯片提炼与器件规格中取引脚与接口信息，只读命中片段；
+3. **编写本模块网表**：只收录本模块内部网络，写入 `modules/<模块名>/netlist.csv`；需跨模块的网络不得写入，登记到 `modules/<模块名>/cross-module-pending.md`；
+4. **网表自校验**：校验引脚覆盖、网络有效性、命名一致性、位号与引脚有效性，记录到 `netlist-check.md`。
+
+#### 5.4 模块自检
+
+> 规范：`5.4-subcheck/subspec.md`；规则：`5.4-subcheck/subrule.md`
 
 按常规检查流程对本模块产物做自检，结论写入 `modules/<模块名>/check-report.md`；不通过按宪章 C-4 返工。
 ### 子 agent 代理
 
 - 每个模块可交由子 agent 独立处理；
-- 子 agent 必须完整执行 5.1 - 5.5，并产出全部五个文件（subrule、rule-review、search-log、design、check-report）；
+- 子 agent 必须完整执行 5.1 - 5.4，并产出全部模块文件（subrule、rule-review、search-log、type-spec、netlist、cross-module-pending、check-report）；
 - 子 agent 不得跳过 5.1/5.2 直接设计，不得省略检索记录；
 - 子 agent 的输出由主流程汇总检查，发现缺失按返工处理。
 
@@ -179,7 +190,7 @@ steps/05-peripheral-design/
 ### 验收标准
 
 - E1 步骤 02 的每个模块都有独立子目录，无遗漏、无合并
-- E2 每个子目录五个文件齐备：subrule、rule-review、search-log、selection、check-report
+- E2 每个模块子目录文件齐备：subrule、rule-review、search-log、type-spec、netlist.csv、cross-module-pending、check-report
 - E3 subrule 针对本模块具体约束编写，且规则审核结论为通过
 - E4 检索仅针对 `search-index.md` 登记的整理文件，且 `search-log.md` 记录了查询词、命中位置与采用片段
 - E5 未整份通读原始文件；回查原文时已记录理由与页码
@@ -206,7 +217,7 @@ steps/05-peripheral-design/
 
 ### 检查 2 全局覆盖性与子流程合规检验
 
-- 检验每个模块是否都执行了完整 5.1 - 5.3，五个文件是否齐备；
+- 检验每个模块是否都执行了完整 5.1 - 5.4，模块文件是否齐备；
 - 检验 subrule 是否经过审核且结论为通过；
 - 检验 `search-log.md` 是否记录了检索对象、查询词、命中位置，且未整份读取原始文件；`type-spec.md` 是否为文档形式落盘；
 - 检验检索缺失时是否触发返工并指明根因步骤；
@@ -254,6 +265,8 @@ steps/05-peripheral-design/
 ## 退出条件
 
 `check-report.md` 结论为通过，且（如人工要求）人工审核通过，方可进入步骤 06。判为返工时按宪章 C-5 回到根因环节重做。
+
+
 
 
 
