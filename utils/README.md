@@ -10,7 +10,7 @@
 
 - 只依赖 Python 3 标准库，无需安装第三方包；
 - 输入输出均为 JSON，便于任何 agent 或脚本调用；
-- 退出码语义固定：`0` 通过、`1` 发现问题、`2` 输入错误；
+- 退出码语义固定：`0` 通过、`1` 发现几何问题或存在未检查器件、`2` 输入错误；
 - 同一输入必然得到同一输出，不依赖模型判断。
 
 ## collision_check.py
@@ -22,11 +22,11 @@
 | 阶段 | 算法 | 作用 |
 | --- | --- | --- |
 | 初筛 | AABB（轴对齐包围盒，旋转矩形取旋转后外接框） | 快速排除明显不相交的器件对 |
-| 精分析 | SAT（分离轴定理，支持旋转矩形） | 排除 AABB 假阳性，给出真实最小重叠量 |
+| 精分析 | SAT + 多边形最小距离（支持旋转矩形） | 排除 AABB 假阳性，判定真实重叠与安全间距 |
 
 - `--mode aabb`：只做初筛，速度快，可能有假阳性；
 - `--mode sat`：只做精分析；
-- `--mode both`（默认）：两阶段都报，便于对比；
+- `--mode both`（默认）：AABB 只作粗筛，`overlaps` 仅报告精判后的真实违规；粗筛候选另列在 `aabb_candidates`；
 - `--margin N`：安全间距，单位为原理图坐标单位（10mil）；器件间距小于 N 时判为违规。
 
 ### 输入格式
@@ -54,15 +54,17 @@
   "margin": 0,
   "count": 1,
   "overlaps": [
-    {"a": "U1", "b": "C1", "kind": "aabb",
+    {"a": "U1", "b": "C1", "kind": "sat",
      "intersection": {"minX": 150, "minY": 220, "maxX": 171, "maxY": 232, "w": 21, "h": 12},
-     "overlap_area": 252, "gap": 0, "direction": "right"}
+     "overlap_area": 252, "gap": -12, "direction": "right"}
   ],
+  "aabb_candidates": [{"a": "U1", "b": "C1"}],
   "unchecked": []
 }
 ```
 
-- `ok` 为 `true` 当且仅当无重叠且 `unchecked` 为空；
+- `kind=sat` 表示真实重叠，负 `gap` 为最小重叠量；`kind=clearance` 表示未重叠但实际间距小于 `margin`，正 `gap` 为实际间距；
+- `ok` 为 `true` 当且仅当无真实重叠、无间距违规且 `unchecked` 为空；
 - `unchecked` 非空表示有器件未能参与检测（缺字段、宽高非正），**不得据此判定通过**。
 
 ### 用法示例
@@ -73,7 +75,7 @@ python utils/collision_check.py boxes.json --margin 40 --mode both
 
 ## 与流程的关系
 
-- 步骤 06 的排版校验必须调用本工具，结果作为结构化证据写入产物；
+- 步骤 07 的布局校验必须调用本工具，结果作为结构化证据写入产物；
 - agent 的目视判断只能作为辅助，不得替代工具结论（见宪章 C-15）。
 
 ## layout_check.py
@@ -111,4 +113,3 @@ python utils/layout_check.py layout.json --margin 40
 
 - `ok` 为 `true` 当且仅当无碰撞、无越框、无禁入区侵入、`unchecked` 为空；
 - 步骤 07 的布局校验必须调用本工具，结论以工具输出为准。
-

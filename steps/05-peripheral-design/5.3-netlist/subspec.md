@@ -39,12 +39,11 @@
 - A2 覆盖全部器件与全部引脚，无遗漏
 - A3 未连接引脚均以 `type=NC` 显式列出
 - A4 每个非全局网络至少两个节点
-- A5 网络命名符合 `netlist-spec.md`，无同义异名
+- A5 网络命名符合 `NETLIST-FORMAT.md`，无同义异名
 - A6 位号与引脚均可在器件清单与芯片文档中找到
 - A7 跨模块网络未写入 `netlist.csv`，已全部登记到 `cross-module-pending.md` 并注明本模块侧引脚与目标模块
 - A8 每条连接可追溯到环节 1 或 2 的依据
 - A9 `netlist-check.md` 记录校验项、问题与修正
-
 
 
 
