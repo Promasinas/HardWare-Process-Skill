@@ -19,6 +19,7 @@
 | 移动器件 | `sch_PrimitiveComponent.modify(primitiveId, { x, y, rotation })` | 画布接口，修改后需重新 get 回读 |
 | 读取符号尺寸 | `lib_Symbol.getGeometry(symbolUuid, libraryUuid)` | 返回包围盒与引脚坐标；也可用 `sch_SourcePin.getGeometry` 的 bodyBBox |
 | 疑似重叠检测 | `sch_Document.checkComponentOverlaps` | 按画布轴对齐包围盒判断；`uncheckedComponents` 非空时不能判无重叠 |
+| 图框碰撞检测 | **不支持** | 该接口只比较普通器件；图框是 `componentType: sheet` 的 `Drawing-Symbol_A4`，不在比较范围内（已实测：器件压标题栏仍报 0 重叠，而两器件重叠能正常报出） |
 | 网表校验 | `sch_Netlist.getNetlist` | 需图页激活且 `waitForAllDocsConsistent` 成功 |
 
 **能力限制**：`checkComponentOverlaps` 只比较包围盒，边缘或角点接触不计入，不等同于符号轮廓碰撞；`uncheckedComponents` 非空必须视为未完成检测。
@@ -75,6 +76,9 @@
 - `uncheckedComponents` 非空时，必须查明原因并补测，不得视为通过；
 - 判断依据必须为**结构化数据**：坐标、包围盒、重叠接口返回值、网表内容；
 - **禁止**以截图或图像识别结果作为排版判断依据，模型识图可能不准确，截图只能作为辅助留档；
+- **越框检查**：器件包围盒必须落在图页范围内 `[0, Width] x [0, Height]`，按 `getSchematicPageInfo` 的 Width/Height 计算；
+- **标题栏禁入区检查**：内核对不对图框做碰撞检测，必须自行判定器件包围盒不得进入标题栏禁入区；
+- 禁入区参数（默认值，可按实际版式调整并在产物中记录）：`xFrom = Width - 260`、`yFrom = Height - 90`，即右下角 260 x 90 单位区域；
 - 记录判断依据与调整过程。
 
 ### 子步骤 4.4 无连接校验
@@ -98,6 +102,8 @@
 - E3 表格随每次移动实时更新，无滞后补写
 - E4 器件包围盒互不交叠，且全部位于图框内
 - E5 `checkComponentOverlaps` 已执行，`overlaps` 为空且 `uncheckedComponents` 为空
+- E8 全部器件包围盒落在 `[0, Width] x [0, Height]` 内，无一越框
+- E9 无器件进入标题栏禁入区；禁入区参数已记录在产物中
 - E6 网表校验结果为 0 连接，全部引脚网络名为空
 - E7 未放置任何导线、网络标签或网络符号
 
@@ -116,7 +122,8 @@
 - 检验器件是否全覆盖、无遗漏、无重复；
 - 检验排版是否按模块分区，模块内集中、模块间有通道；
 - 检验表格与画布是否逐项一致（位号、坐标、旋转、图页）；
-- 检验所有器件是否都在图框内。
+- 检验所有器件是否都在图框内（按页面 Width/Height 计算，不依赖重叠接口）；
+- 检验无器件进入标题栏禁入区，禁入区参数与产物记录一致；
 
 ### 检查 3 无关内容检验
 
@@ -154,4 +161,5 @@
 ## 退出条件
 
 `check-report.md` 结论为通过，方可进入步骤 05。判为返工时按宪章 C-5 回到根因环节重做。
+
 
