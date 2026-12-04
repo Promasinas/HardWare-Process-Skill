@@ -9,7 +9,7 @@
 ### 参考信息
 
 - 步骤 06 `merged-netlist.csv`：器件位号清单
-- 步骤 05 `type-spec.md`：器件类别与工艺
+- 步骤 05 各模块 `modules/<模块名>/type-spec.md`：器件类别与工艺
 - 步骤 04 `04-chip-summary.md`：引脚定义
 
 ### 约束信息

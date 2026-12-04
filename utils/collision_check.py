@@ -13,16 +13,24 @@
 
 输出 JSON：
     {"ok": bool, "mode": str, "margin": float, "count": int,
-     "overlaps": [{"a": str, "b": str, "kind": "aabb"|"sat",
+     "overlaps": [{"a": str, "b": str, "kind": "aabb"|"sat"|"clearance",
                    "intersection": {...}, "overlap_area": float,
                    "gap": float, "direction": str}],
+     "aabb_candidates": [{"a": str, "b": str}],
      "unchecked": [{"id": str, "reason": str}]}
 
-退出码：0 无碰撞；1 存在碰撞；2 输入错误。
+退出码：0 无几何违规；1 存在重叠、间距违规或未检查器件；2 输入错误。
 """
 import json
 import math
 import sys
+
+
+def finite_float(value, field):
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError("%s 必须是有限数字" % field)
+    return number
 
 
 def parse_args(argv):
@@ -35,33 +43,52 @@ def parse_args(argv):
     i = 1
     while i < len(argv):
         if argv[i] == "--margin" and i + 1 < len(argv):
-            margin = float(argv[i + 1]); i += 2
+            try:
+                margin = finite_float(argv[i + 1], "margin")
+            except ValueError as exc:
+                raise ValueError("margin 必须是数字") from exc
+            i += 2
         elif argv[i] == "--mode" and i + 1 < len(argv):
             mode = argv[i + 1]; i += 2
         else:
             print("未知参数: %s" % argv[i], file=sys.stderr); sys.exit(2)
     if mode not in ("both", "aabb", "sat"):
-        print("mode 只能是 both / aabb / sat", file=sys.stderr); sys.exit(2)
+        raise ValueError("mode 只能是 both / aabb / sat")
+    if margin < 0:
+        raise ValueError("margin 不得为负数")
     return path, margin, mode
 
 
 def load_boxes(path):
     with open(path, "r", encoding="utf-8-sig") as f:
         data = json.load(f)
-    raw = data.get("boxes", data if isinstance(data, list) else [])
+    if isinstance(data, list):
+        raw = data
+    elif isinstance(data, dict) and isinstance(data.get("boxes"), list):
+        raw = data["boxes"]
+    else:
+        raise ValueError("输入必须是数组，或包含 boxes 数组的对象")
     boxes, unchecked = [], []
     for item in raw:
         try:
+            if not isinstance(item, dict):
+                raise TypeError("器件条目必须是对象")
             bid = str(item.get("id") or item.get("designator"))
+            if bid == "None":
+                raise ValueError("缺少 id 或 designator")
             if "minX" in item:
-                minx, miny = float(item["minX"]), float(item["minY"])
-                maxx, maxy = float(item["maxX"]), float(item["maxY"])
+                minx = finite_float(item["minX"], "minX")
+                miny = finite_float(item["minY"], "minY")
+                maxx = finite_float(item["maxX"], "maxX")
+                maxy = finite_float(item["maxY"], "maxY")
                 w, h = maxx - minx, maxy - miny
                 cx, cy = minx, miny
             else:
-                cx, cy = float(item["x"]), float(item["y"])
-                w, h = float(item["w"]), float(item["h"])
-            rot = float(item.get("rotation", 0))
+                cx = finite_float(item["x"], "x")
+                cy = finite_float(item["y"], "y")
+                w = finite_float(item["w"], "w")
+                h = finite_float(item["h"], "h")
+            rot = finite_float(item.get("rotation", 0), "rotation")
             if w <= 0 or h <= 0:
                 unchecked.append({"id": bid, "reason": "宽或高非正数"})
                 continue
@@ -87,8 +114,10 @@ def aabb(box, margin=0.0):
 
 
 def aabb_overlap(a, b, margin=0.0):
-    ax0, ay0, ax1, ay1 = aabb(a, margin)
-    bx0, by0, bx1, by1 = aabb(b, margin)
+    # margin 表示两个器件之间要求的总间距，因此各向外扩张一半。
+    padding = margin / 2.0
+    ax0, ay0, ax1, ay1 = aabb(a, padding)
+    bx0, by0, bx1, by1 = aabb(b, padding)
     ix0, iy0 = max(ax0, bx0), max(ay0, by0)
     ix1, iy1 = min(ax1, bx1), min(ay1, by1)
     if ix0 >= ix1 or iy0 >= iy1:
@@ -116,10 +145,6 @@ def project(points, axis):
 
 def sat_overlap(a, b, margin=0.0):
     pa, pb = corners(a), corners(b)
-    if margin:
-        # 用扩张后的 AABB 近似 margin：直接在 AABB 上判一次
-        if aabb_overlap(a, b, margin) is None:
-            return None
     edges = []
     for poly in (pa, pb):
         for i in range(len(poly)):
@@ -141,6 +166,59 @@ def sat_overlap(a, b, margin=0.0):
     return {"minOverlap": min_overlap}
 
 
+def point_segment_distance(point, start, end):
+    """点到线段的欧氏距离。"""
+    px, py = point
+    x1, y1 = start
+    x2, y2 = end
+    dx, dy = x2 - x1, y2 - y1
+    length_sq = dx * dx + dy * dy
+    if length_sq == 0:
+        return math.hypot(px - x1, py - y1)
+    t = ((px - x1) * dx + (py - y1) * dy) / length_sq
+    t = max(0.0, min(1.0, t))
+    return math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+
+
+def polygon_distance(a, b):
+    """两个旋转矩形的精确最小间距；重叠或接触时为 0。"""
+    if sat_overlap(a, b) is not None:
+        return 0.0
+    pa, pb = corners(a), corners(b)
+    distances = []
+    for point in pa:
+        for i in range(len(pb)):
+            distances.append(point_segment_distance(point, pb[i], pb[(i + 1) % len(pb)]))
+    for point in pb:
+        for i in range(len(pa)):
+            distances.append(point_segment_distance(point, pa[i], pa[(i + 1) % len(pa)]))
+    return min(distances)
+
+
+def exact_violation(a, b, margin):
+    """返回真实重叠或间距违规；无违规返回 None。"""
+    sat = sat_overlap(a, b)
+    if sat is not None:
+        inter = aabb_overlap(a, b)
+        return {
+            "a": a["id"], "b": b["id"], "kind": "sat",
+            "intersection": inter,
+            "overlap_area": 0.0 if inter is None else round(inter["w"] * inter["h"], 3),
+            "gap": -round(sat["minOverlap"], 3),
+            "direction": direction_of(a, b),
+        }
+    gap = polygon_distance(a, b)
+    if margin > 0 and gap < margin:
+        return {
+            "a": a["id"], "b": b["id"], "kind": "clearance",
+            "intersection": None,
+            "overlap_area": 0.0,
+            "gap": round(gap, 3),
+            "direction": direction_of(a, b),
+        }
+    return None
+
+
 def direction_of(a, b):
     acx = a["x"] + a["w"] / 2.0
     acy = a["y"] + a["h"] / 2.0
@@ -155,16 +233,21 @@ def direction_of(a, b):
 
 
 def main():
-    path, margin, mode = parse_args(sys.argv[1:])
-    boxes, unchecked = load_boxes(path)
+    try:
+        path, margin, mode = parse_args(sys.argv[1:])
+        boxes, unchecked = load_boxes(path)
+    except (OSError, ValueError, TypeError, json.JSONDecodeError) as exc:
+        print("输入错误: %s" % exc, file=sys.stderr)
+        return 2
     overlaps = []
+    aabb_candidates = []
     for i in range(len(boxes)):
         for j in range(i + 1, len(boxes)):
             a, b = boxes[i], boxes[j]
             inter = aabb_overlap(a, b, margin)
-            if inter is None:
-                continue
-            if mode in ("both", "aabb"):
+            if inter is not None:
+                aabb_candidates.append({"a": a["id"], "b": b["id"]})
+            if mode == "aabb" and inter is not None:
                 overlaps.append({
                     "a": a["id"], "b": b["id"], "kind": "aabb",
                     "intersection": inter,
@@ -172,22 +255,17 @@ def main():
                     "gap": 0.0,
                     "direction": direction_of(a, b),
                 })
-            if mode in ("both", "sat"):
-                sat = sat_overlap(a, b, margin)
-                if sat is not None:
-                    overlaps.append({
-                        "a": a["id"], "b": b["id"], "kind": "sat",
-                        "intersection": inter,
-                        "overlap_area": round(inter["w"] * inter["h"], 3),
-                        "gap": -round(sat["minOverlap"], 3),
-                        "direction": direction_of(a, b),
-                    })
+            elif mode == "sat" or (mode == "both" and inter is not None):
+                violation = exact_violation(a, b, margin)
+                if violation is not None:
+                    overlaps.append(violation)
     result = {
         "ok": len(overlaps) == 0 and len(unchecked) == 0,
         "mode": mode,
         "margin": margin,
         "count": len(overlaps),
         "overlaps": overlaps,
+        "aabb_candidates": aabb_candidates,
         "unchecked": unchecked,
     }
     print(json.dumps(result, ensure_ascii=False, indent=2))
@@ -196,5 +274,3 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
-
-

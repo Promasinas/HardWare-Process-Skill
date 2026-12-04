@@ -1,5 +1,7 @@
 ﻿# EasyEDA Hardware Design Skill
 
+> Codex 技能入口见 [`SKILL.md`](SKILL.md)；本文件提供项目概览与维护说明。
+
 ## 目标
 
 用一套**可判定、可追溯、可返工**的编号流程，约束任意 agent 通过 LC CLI（嘉立创EDA）完成硬件设计：从资料整理、模块设计、选型、文档提炼、器件规格、网表，到原理图绘制与版面校验。
@@ -22,6 +24,8 @@
 
 ```
 SKILL/
++-- SKILL.md                  Codex 技能入口与步骤路由
++-- agents/openai.yaml       技能界面元数据
 +-- README.md                 本文件
 +-- constitution.md           宪章：术语、流程模型、规则体系、C-1..C-16、验收原则
 +-- worklog 说明（工程侧）      见下文「执行记录」
@@ -104,4 +108,11 @@ SKILL/
 
 ## 版本
 
-当前宪章版本见 `constitution.md` 的「修订记录」。流程变更须同步更新宪章版本、相关 `spec.md`/`rules.md` 与步骤索引。
+当前宪章版本见 `constitution.md` 的「修订记录」。流程变更须同步更新宪章版本、相关 `spec.md`/`rules.md`、`SKILL.md` 与步骤索引。
+
+## 维护验证
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 /path/to/skill-creator/scripts/quick_validate.py .
+```

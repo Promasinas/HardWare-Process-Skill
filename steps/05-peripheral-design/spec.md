@@ -118,9 +118,9 @@ steps/05-peripheral-design/
 ### 总流程
 
 1. 按步骤 02 的模块清单建立 `modules/<模块名>/` 子目录，一个模块一个目录；
-2. 对每个模块**依次执行 5.1 - 5.2**，不得跳步、不得合并；
-3. 全部模块完成后执行 5.3 自建网表（仅模块内部网络）；
-4. 执行 5.4 模块自检，并汇总为 `05-peripheral-design.md`。
+2. 对每个模块**依次执行 5.1 - 5.4**，不得跳步、不得合并；
+3. 5.3 只建立当前模块的内部网表，跨模块连接登记为待处理项；
+4. 全部模块完成 5.4 后，汇总为 `05-peripheral-design.md`。
 
 ### 子模块统一子流程
 
@@ -167,7 +167,7 @@ steps/05-peripheral-design/
 ### 子 agent 代理
 
 - 每个模块可交由子 agent 独立处理；
-- 子 agent 必须完整执行 5.1 - 5.4，并产出全部模块文件（subrule、rule-review、search-log、type-spec、netlist、cross-module-pending、check-report）；
+- 运行环境允许且用户已授权委派时，可按模块交给子 agent；每个子 agent 必须完整执行 5.1 - 5.4，并产出全部模块文件（subrule、rule-review、search-log、type-spec、netlist、cross-module-pending、check-report）；
 - 子 agent 不得跳过 5.1/5.2 直接设计，不得省略检索记录；
 - 子 agent 的输出由主流程汇总检查，发现缺失按返工处理。
 
@@ -186,8 +186,9 @@ steps/05-peripheral-design/
 - `modules/<模块名>/check-report.md`
 - `modules/<模块名>/netlist.csv`：模块内部网络
 - `modules/<模块名>/cross-module-pending.md`：待跨模块连接清单
-- `netlist/netlist-spec.md`：命名与字段规范
 - `05-peripheral-design.md`：全部模块的汇总
+
+网表命名与字段使用 skill 侧只读规范 `5.3-netlist/NETLIST-FORMAT.md`，不得复制为工程产物。
 
 ### 验收标准
 
@@ -268,8 +269,6 @@ steps/05-peripheral-design/
 ## 退出条件
 
 `check-report.md` 结论为通过，且（如人工要求）人工审核通过，方可进入步骤 06。判为返工时按宪章 C-5 回到根因环节重做。
-
-
 
 
 

@@ -8,8 +8,8 @@
 
 ### 参考信息
 
-- 本模块五份产物：`subrule.md`、`rule-review.md`、`search-log.md`、`type-spec.md`、`check-report.md`
-- `netlist.csv`、`modules/<模块名>/cross-module-pending.md`、`netlist/netlist-check.md`
+- 本模块已有产物：`tech-checklist.md`、`subrule.md`、`rule-review.md`、`search-log.md`、`type-spec.md`
+- 本模块 `netlist.csv`、`cross-module-pending.md`、`01-connection-thinking.md`、`02-search-log.md`、`netlist-check.md`
 - 步骤 05 `spec.md` 的验收标准
 
 ### 约束信息
@@ -29,7 +29,6 @@
 - A1 检查项覆盖：相关性、本模块覆盖完整性、无关内容、宪章与 subrule 遵循
 - A2 结论只能是通过或返工，返工须给根因步骤
 - A3 未通过时不得进入下一个模块
-
 
 
 
