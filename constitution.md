@@ -279,7 +279,7 @@ skill 侧只存放规范（只读）：
 | --- | --- | --- | --- |
 | 00 | `steps/00-env-ready/` | 环境探测记录与能力边界清单（`env-report.md`、`capability-notes.md`） | 安装有效性、连接有效性、能力一致性、可追溯（`check-report.md`） |
 | 01 | `steps/01-tech-research/` | 历史状态检测、直接思考、网络搜索与拷贝、精炼简化（见该步骤 `spec.md` 子步骤与产出） | 可行性、相关性、完整性、可追溯、子步骤合规（`check-report.md`） |
-| 02 | `steps/02-module-design/` | 模块划分、接口表、拓扑关系（电源树/信号流/地回流）、可在 GitHub 直接渲染的拓扑图 | 相关性、覆盖性、无关内容、宪章与规则遵循；如需则人工审核（`check-report.md`） |
+| 02 | `steps/02-module-design/` | 模块划分、接口表（总线/信号/电源轨/方向）、多候选拓扑方案与选择矩阵、可在 GitHub 直接渲染的拓扑图 | 相关性、覆盖性、无关内容、宪章与规则遵循；如需则人工审核（`check-report.md`） |
 | 03 | `steps/03-key-part-selection/` | 按模块组织的重要器件选型表：候选、参数对比、主选与备选、理由与风险 | 相关性、覆盖性与模块符合性、无关内容、宪章与规则遵循（`check-report.md`） |
 | 04 | `steps/04-schematic-layout/` | 图页尺寸、器件排版表（实时更新）、重叠与无连接校验 | 相关性、覆盖性与模块符合性、无关内容、宪章与规则遵循（`check-report.md`） |
 
