@@ -1,10 +1,13 @@
-import json
+﻿import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
+
+os.environ.setdefault("PYTHONIOENCODING", "utf-8")
 
 ROOT = Path(__file__).resolve().parents[1]
 UTILS = ROOT / "utils"
@@ -45,9 +48,7 @@ class GeometryTests(unittest.TestCase):
             result = subprocess.run(
                 [sys.executable, str(UTILS / "collision_check.py"), str(input_path), "--mode", "both"],
                 check=False,
-                capture_output=True,
-                text=True,
-            )
+                capture_output=True, text=True, encoding="utf-8", errors="replace")
 
         report = json.loads(result.stdout)
         self.assertEqual(result.returncode, 1)
@@ -62,9 +63,7 @@ class GeometryTests(unittest.TestCase):
             result = subprocess.run(
                 [sys.executable, str(UTILS / "collision_check.py"), str(input_path)],
                 check=False,
-                capture_output=True,
-                text=True,
-            )
+                capture_output=True, text=True, encoding="utf-8", errors="replace")
 
         self.assertEqual(result.returncode, 2)
         self.assertIn("输入错误", result.stderr)
@@ -83,9 +82,7 @@ class GeometryTests(unittest.TestCase):
             result = subprocess.run(
                 [sys.executable, str(UTILS / "layout_check.py"), str(input_path), "--margin", "0"],
                 check=False,
-                capture_output=True,
-                text=True,
-            )
+                capture_output=True, text=True, encoding="utf-8", errors="replace")
 
         report = json.loads(result.stdout)
         self.assertEqual(result.returncode, 0)
@@ -101,9 +98,7 @@ class GeometryTests(unittest.TestCase):
             result = subprocess.run(
                 [sys.executable, str(UTILS / "layout_check.py"), str(input_path)],
                 check=False,
-                capture_output=True,
-                text=True,
-            )
+                capture_output=True, text=True, encoding="utf-8", errors="replace")
 
         self.assertEqual(result.returncode, 2)
         self.assertIn("输入错误", result.stderr)
@@ -111,3 +106,31 @@ class GeometryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class SilkTests(unittest.TestCase):
+    def test_silkscreen_flags_direction_and_distance(self):
+        payload = {
+            "frame": {"width": 1170, "height": 825},
+            "components": [{"id": "U1", "x": 100, "y": 120, "w": 90, "h": 50, "rotation": 0}],
+            "labels": [{"id": "U1.DES", "owner": "U1", "side": "UP", "x": 600, "y": 600, "w": 40, "h": 12}],
+        }
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as handle:
+            json.dump(payload, handle)
+            path = handle.name
+        try:
+            result = subprocess.run(
+                [sys.executable, str(UTILS / "silkscreen_check.py"), path],
+                capture_output=True, text=True, encoding="utf-8", errors="replace",
+            )
+            self.assertEqual(result.returncode, 1)
+            report = json.loads(result.stdout)
+            self.assertFalse(report["ok"])
+            self.assertEqual(report["bad_side"][0]["side"], "UP")
+            self.assertGreater(report["too_far"][0]["distance"], 40)
+        finally:
+            Path(path).unlink(missing_ok=True)
+
+
+
+
+

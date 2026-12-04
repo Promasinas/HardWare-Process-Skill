@@ -25,6 +25,14 @@ import json
 import math
 import sys
 
+# 统一 UTF-8 输出，避免 Windows 控制台默认 GBK 导致跨进程读取乱码
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        if getattr(_stream, "encoding", "").lower() not in ("utf-8", "utf8"):
+            _stream.reconfigure(encoding="utf-8")
+    except Exception:  # noqa: BLE001
+        pass
+
 
 def finite_float(value, field):
     number = float(value)
@@ -274,3 +282,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

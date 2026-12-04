@@ -24,6 +24,14 @@ import json
 import os
 import sys
 
+# 统一 UTF-8 输出，避免 Windows 控制台默认 GBK 导致跨进程读取乱码
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        if getattr(_stream, "encoding", "").lower() not in ("utf-8", "utf8"):
+            _stream.reconfigure(encoding="utf-8")
+    except Exception:  # noqa: BLE001
+        pass
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from collision_check import aabb, exact_violation, finite_float, polygon_distance  # noqa: E402
 
@@ -154,5 +162,6 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
 
 

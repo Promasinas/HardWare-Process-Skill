@@ -113,3 +113,35 @@ python utils/layout_check.py layout.json --margin 40
 
 - `ok` 为 `true` 当且仅当无碰撞、无越框、无禁入区侵入、`unchecked` 为空；
 - 步骤 07 的布局校验必须调用本工具，结论以工具输出为准。
+
+## silkscreen_check.py
+
+丝印（位号/值文本）可读性与位置校验。
+
+### 检查项
+
+| 检查 | 说明 |
+| --- | --- |
+| 方向合法 | `side` 必须属于 N/NE/E/SE/S/SW/W/NW 八个方向 |
+| 靠近元件 | 丝印与所属器件包围盒距离 ≤ `--margin`（默认 40） |
+| 互不重叠 | 丝印之间不得重叠 |
+| 不压器件 | 丝印不得覆盖其它器件本体 |
+| 不越界 | 丝印须落在图框安全区内（`--frame-margin`，默认 20） |
+
+### 输入格式
+
+```json
+{
+  "frame": {"width": 1170, "height": 825},
+  "components": [{"id": "U1", "x": 100, "y": 120, "w": 90, "h": 50, "rotation": 0}],
+  "labels": [{"id": "U1.DES", "owner": "U1", "side": "N", "x": 120, "y": 100, "w": 40, "h": 12}]
+}
+```
+
+### 用法
+
+```bash
+python utils/silkscreen_check.py silk.json --margin 40 --frame-margin 20
+```
+
+`ok` 为 true 且 `unchecked` 为空才可判通过。
