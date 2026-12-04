@@ -41,6 +41,9 @@ def main():
     margin = 40.0
     if "--margin" in sys.argv:
         margin = float(sys.argv[sys.argv.index("--margin") + 1])
+    frame_margin = 20.0
+    if "--frame-margin" in sys.argv:
+        frame_margin = float(sys.argv[sys.argv.index("--frame-margin") + 1])
     try:
         data = load(path)
     except Exception as exc:  # noqa: BLE001
@@ -71,7 +74,7 @@ def main():
     for c in comps:
         x0, y0, x1, y1 = aabb(c)
         if width and height:
-            if x0 < 0 or y0 < 0 or x1 > width or y1 > height:
+            if x0 < frame_margin or y0 < frame_margin or x1 > width - frame_margin or y1 > height - frame_margin:
                 out_of_frame.append({
                     "id": c["id"],
                     "bbox": {"minX": round(x0, 2), "minY": round(y0, 2),
@@ -111,6 +114,7 @@ def main():
     result = {
         "ok": not overlaps and not out_of_frame and not in_keepout and not unchecked,
         "margin": margin,
+        "frame_margin": frame_margin,
         "overlaps": overlaps,
         "out_of_frame": out_of_frame,
         "in_keepout": in_keepout,
@@ -123,3 +127,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
