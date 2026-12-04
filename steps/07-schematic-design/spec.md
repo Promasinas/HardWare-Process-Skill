@@ -40,6 +40,10 @@ steps/07-schematic-design/
 
 ## 电源与地必须使用网络符号
 
+> **接口要点（实测）**：`sch_SourcePrimitiveComponent.addNetFlag` 的 `type` 必须传枚举**值** `Ground` / `Power`（首字母大写），传 `GROUND` / `POWER` 会返回 `PARAM_INVALID: 不支持的网络符号类型`。
+> 另：该符号放置后曾出现 VBUS 与 GND 被并入同一网络的情况，使用后必须用网表比对确认两网络节点数正确，发现合并立即回滚。
+
+
 - **电源使用供电符号**：VBUS/系统电源等必须用**电源网络符号**（Power 类 net flag）标注，**不得用普通网络标签**；
 - **地使用 GND 符号**：GND 必须用**接地符号**（Ground 类 net flag）标注，不得用普通网络标签；
 - 符号须落在对应引脚的导线端点上，一个网络至少一个电源/地符号；
@@ -380,6 +384,7 @@ steps/07-schematic-design/
 ## 退出条件
 
 `check-report.md` 结论为通过，且（如人工要求）人工审核通过，即完成本 skill 的原理图设计流程。
+
 
 
 
