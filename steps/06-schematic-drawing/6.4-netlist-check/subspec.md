@@ -17,6 +17,8 @@
 - 步骤 06 `rules.md`
 - `netlist/netlist-spec.md`
 
+> 本子步骤产出统一写入：`<工程工作路径>/steps/06-schematic-drawing/`（见宪章 C-7）。
+
 ## 产出
 
 - `netlist-check.md`
@@ -29,3 +31,4 @@
 - A4 校验连接器件是否都在网表中
 - A5 校验跨模块网络是否都有接口表依据
 - A6 问题与修正均记录
+

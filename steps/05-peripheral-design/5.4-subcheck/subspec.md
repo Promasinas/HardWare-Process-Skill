@@ -9,7 +9,7 @@
 ### 参考信息
 
 - 本模块五份产物：`subrule.md`、`rule-review.md`、`search-log.md`、`type-spec.md`、`check-report.md`
-- `modules/<模块名>/netlist.csv`、`modules/<模块名>/cross-module-pending.md`、`netlist/netlist-check.md`
+- `netlist.csv`、`modules/<模块名>/cross-module-pending.md`、`netlist/netlist-check.md`
 - 步骤 05 `spec.md` 的验收标准
 
 ### 约束信息
@@ -18,15 +18,19 @@
 - 步骤 05 `rules.md`：本步骤全部硬性规则
 - 本模块 `subrule.md`：模块级约束
 
+> 本子步骤产出统一写入：`<工程工作路径>/steps/05-peripheral-design/modules/<模块名>/`（见宪章 C-7）。
+
 ## 产出
 
-- `modules/<模块名>/check-report.md`
+- `check-report.md`
 
 ## 验收标准
 
 - A1 检查项覆盖：相关性、本模块覆盖完整性、无关内容、宪章与 subrule 遵循
 - A2 结论只能是通过或返工，返工须给根因步骤
 - A3 未通过时不得进入下一个模块
+
+
 
 
 

@@ -10,8 +10,8 @@
 
 - 步骤 02 `03-module-design.md`：本模块的接口表（用于识别哪些网络需要跨模块，仅作登记，不在本步骤定义）
 - 步骤 04 `04-chip-summary.md`：引脚定义与引脚功能
-- `modules/<模块名>/subrule.md`：本模块规则
-- `modules/<模块名>/type-spec.md`：周围器件位号、数量与所属主要器件
+- `subrule.md`：本模块规则
+- `type-spec.md`：周围器件位号、数量与所属主要器件
 - `search-index.md` 登记的整理文件
 - 同目录 NETLIST-FORMAT.md：网表字段、命名、类型与有效性规范（规范性定义）
 
@@ -19,12 +19,12 @@
 
 - 宪章 C-1 至 C-16：流程与记录约束
 - 步骤 05 `rules.md`：本步骤全部硬性规则
-- `modules/<模块名>/subrule.md`：模块级硬性约束
+- `subrule.md`：模块级硬性约束
 - 步骤 02 接口表：总线类型、方向、电压域约束
 
-## 产出
+> 本子步骤产出统一写入：`<工程工作路径>/steps/05-peripheral-design/modules/<模块名>/`（见宪章 C-7）。
 
-模块目录（`modules/<模块名>/`）下：
+## 产出
 
 - `netlist.csv`：本模块内部网络
 - `cross-module-pending.md`：待跨模块连接清单（只登记，不定义）
@@ -32,7 +32,6 @@
 - `02-search-log.md`
 - `netlist-check.md`
 
-步骤级（`netlist/`）：`netlist-spec.md`（命名与字段规范，5.3 首次执行时建立）
 
 ## 验收标准
 
@@ -45,6 +44,10 @@
 - A7 跨模块网络未写入 `netlist.csv`，已全部登记到 `cross-module-pending.md` 并注明本模块侧引脚与目标模块
 - A8 每条连接可追溯到环节 1 或 2 的依据
 - A9 `netlist-check.md` 记录校验项、问题与修正
+
+
+
+
 
 
 
