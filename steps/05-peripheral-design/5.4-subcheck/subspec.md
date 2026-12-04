@@ -6,7 +6,17 @@
 
 ## 输入
 
-- 本模块的五份产物：subrule、rule-review、search-log、design、check-report
+### 参考信息
+
+- 本模块五份产物：`subrule.md`、`rule-review.md`、`search-log.md`、`type-spec.md`、`check-report.md`
+- `netlist/netlist.csv`、`netlist/netlist-check.md`
+- 步骤 05 `spec.md` 的验收标准
+
+### 约束信息
+
+- 宪章 C-1 至 C-16：流程与记录约束
+- 步骤 05 `rules.md`：本步骤全部硬性规则
+- 本模块 `subrule.md`：模块级约束
 
 ## 产出
 
@@ -17,6 +27,8 @@
 - A1 检查项覆盖：相关性、本模块覆盖完整性、无关内容、宪章与 subrule 遵循
 - A2 结论只能是通过或返工，返工须给根因步骤
 - A3 未通过时不得进入下一个模块
+
+
 
 
 
