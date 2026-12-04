@@ -104,6 +104,10 @@ steps/07-schematic-design/
 | R11 | 缺少参考依据的配置电阻取值（M50） | 产物比对 |
 | R12 | 就近元件使用网络标签而非直连导线 | `connection_audit.py` |
 | R13 | 电源/地使用普通标签，或缺少对应符号 | `connection_audit.py` |
+| R14 | 同一网络存在多个网络标签（重复标注） | 标签数 vs 网络数比对 |
+| R15 | 画布存在多余导线（导线数 > 网表连接数） | 导线计数 vs 连接数 |
+| R16 | 器件/丝印/符号侵入标题栏禁入区或越出图框安全区 | `layout_check.py` + `silkscreen_check.py` |
+| R17 | 丝印遮挡器件或互相重叠 | `silkscreen_check.py` |
 
 ### 返工层级
 
@@ -440,6 +444,7 @@ steps/07-schematic-design/
 ## 退出条件
 
 `check-report.md` 结论为通过，且（如人工要求）人工审核通过，即完成本 skill 的原理图设计流程。
+
 
 
 
