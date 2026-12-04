@@ -158,3 +158,22 @@ python utils/silkscreen_check.py silk.json --margin 40 --frame-margin 20
 | 缺符号 | 电源/地网络没有对应符号 → 违规 |
 
 输入示例见 `utils/sample_connections.json`；`ok` 为 true 才可判通过。
+
+## doc_audit.py
+
+skill 文档一致性审计，修改任何规范文档后必须运行。
+
+| 检查 | 说明 |
+| --- | --- |
+| 目标章节 | 每个 .md 必须含 `## 目标` |
+| 编号连续 | `rules.md` 的 M/S、`spec.md/subspec.md` 的 P/E/V/A 必须从 1 连续 |
+| 结构一致 | spec 结构块声明的子步骤目录必须存在，反之亦然 |
+| 陈旧引用 | 不得残留 `doc_audit.py` 中 `STALE` 列表登记的旧路径 |
+
+```bash
+python utils/doc_audit.py            # 人类可读
+python utils/doc_audit.py --json     # 仅 JSON
+```
+
+`ok` 为 true 才可提交文档变更。
+

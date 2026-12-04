@@ -134,3 +134,13 @@ class SilkTests(unittest.TestCase):
 
 
 
+
+
+class DocAuditTests(unittest.TestCase):
+    def test_skill_docs_are_consistent(self):
+        result = subprocess.run(
+            [sys.executable, str(UTILS / "doc_audit.py"), "--json"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace")
+        report = json.loads(result.stdout)
+        self.assertTrue(report["ok"], json.dumps(report["issues"], ensure_ascii=False))
+        self.assertEqual(result.returncode, 0)
