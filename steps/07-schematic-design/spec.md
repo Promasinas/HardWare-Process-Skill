@@ -10,6 +10,16 @@
 
 ## 结构
 
+```text
+steps/07-schematic-design/
++-- units/                      执行单元（每个单元独立目录 + 规则）
+|   +-- u01-place-component/    unit.md + rules.md
+|   +-- u02-draw-wire/
+|   +-- u03-place-net-flag/
+|   +-- u04-place-silkscreen/
+|   +-- u05-block-layout/
+```
+
 ```
 steps/07-schematic-design/
 +-- spec.md
@@ -411,6 +421,7 @@ steps/07-schematic-design/
 ## 退出条件
 
 `check-report.md` 结论为通过，且（如人工要求）人工审核通过，即完成本 skill 的原理图设计流程。
+
 
 
 
