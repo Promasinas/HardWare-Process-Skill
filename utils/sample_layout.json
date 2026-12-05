@@ -1,8 +1,0 @@
-﻿{
-  "frame": {"width": 1170, "height": 825, "titleBlockKeepOut": {"xFrom": 910, "yFrom": 735}},
-  "components": [
-    {"id": "U1", "x": 100, "y": 200, "w": 90, "h": 50, "rotation": 0},
-    {"id": "C1", "x": 150, "y": 220, "w": 21, "h": 12, "rotation": 0},
-    {"id": "R9", "x": 1100, "y": 780, "w": 21, "h": 12, "rotation": 0}
-  ]
-}
