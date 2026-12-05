@@ -177,3 +177,35 @@ python utils/doc_audit.py --json     # 仅 JSON
 
 `ok` 为 true 才可提交文档变更。
 
+
+## tiling_check.py
+
+二分铺砌与行式布线校验，用于步骤 07。
+
+```bash
+python utils/tiling_check.py --input plan.json               # 铺砌 + 行表一起校验
+python utils/tiling_check.py --input plan.json --mode tiling # 只校验铺砌
+python utils/tiling_check.py --input plan.json --mode rows   # 只校验行表
+python utils/tiling_check.py --input plan.json --json        # 只输出 JSON
+```
+
+### 输入
+
+```json
+{
+  "sheet": {"x0": 60, "y0": 60, "x1": 1110, "y1": 765},
+  "L0": 40,
+  "blocks": [{"id": "B0", "parent": null, "axis": "v", "cut": 585, "rect": [60, 60, 585, 765]}],
+  "rows": [{"net": "PWR0_VBUS0_5V", "y": 700, "x1": 200, "x2": 900, "pins": [{"x": 300}, {"x": 800}]}]
+}
+```
+
+### 校验项
+
+- 铺砌：块面积和 = 安全区面积、两两内部不相交、无越界、无被包围空隙（栅格连通性判定）
+- 行表：网络唯一、行距为 `L0` 整数倍、行 x 范围覆盖全部引脚 x
+
+### 退出码
+
+`0` 通过；`1` 存在问题项；`2` 输入错误或校验异常。
+
