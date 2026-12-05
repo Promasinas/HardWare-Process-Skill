@@ -82,7 +82,7 @@ def _contact(a, b):
 
 def check(plan):
     issues = []
-    g = float(plan.get("grid", 20)) or 20.0
+    g = float(plan.get("grid", 5)) or 5.0
     wires = plan.get("wires") or []
     if not wires:
         raise ValueError("wires 不能为空")
