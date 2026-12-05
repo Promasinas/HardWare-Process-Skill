@@ -7,9 +7,9 @@
 
 在步骤 05 的模块内部网表基础上，完成**模块间连接设计**、**连接所需器件的补充**与全项目网表合并，为步骤 07 的原理图绘制提供唯一连接基线。
 
-> 本步骤全部产出均写入产物目录：工程工作路径/steps/06-schematic-drawing/（见宪章 C-7）。
+> 本步骤全部产出均写入产物目录：工程工作路径/steps/06-netlist-merge/（见宪章 C-7）。
 
-**范围边界**：只完成连接设计与网表，不绘制原理图、不做版面或 PCB。目录名 `06-schematic-drawing` 为兼容既有引用保留。
+**范围边界**：只完成连接设计与网表，不绘制原理图、不做版面或 PCB。目录名 `06-netlist-merge` 与步骤职责一致：本步骤只产出合并后的全项目网表，原理图绘制在步骤 07。
 
 ## 结构
 
@@ -18,7 +18,7 @@
 ### skill 侧（规范，只读）
 
 ```
-steps/06-schematic-drawing/
+steps/06-netlist-merge/
 +-- spec.md
 +-- rules.md
 +-- 6.1-connection-rules/
@@ -31,7 +31,7 @@ steps/06-schematic-drawing/
 ### 工程侧（产物，可写）
 
 ```
-steps/06-schematic-drawing/
+steps/06-netlist-merge/
 +-- 00-prior-state.md
 +-- modules/<模块名>/subrule.md        6.1 产出（本步骤的连接规则）
 +-- connection-parts.md                6.2 产出（连接器件类型与工艺规格）

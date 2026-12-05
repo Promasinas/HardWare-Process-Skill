@@ -37,7 +37,7 @@ description: 浣跨敤 LC CLI 鎸夊彲杩芥函鐨勯樁娈垫祦绋嬪畬鎴�
 | 03 | [steps/03-key-part-selection/spec.md](steps/03-key-part-selection/spec.md) | 鎸夋ā鍧楅€夋嫨閲嶈鍣ㄤ欢 |
 | 04 | [steps/04-chip-docs/spec.md](steps/04-chip-docs/spec.md) | 鏀堕泦骞舵彁鐐间富瑕佽姱鐗囨枃妗?|
 | 05 | [steps/05-peripheral-design/spec.md](steps/05-peripheral-design/spec.md) | 瀹氫箟鍛ㄥ洿鍣ㄤ欢瑙勬牸鍜屾ā鍧楀唴缃戣〃 |
-| 06 | [steps/06-schematic-drawing/spec.md](steps/06-schematic-drawing/spec.md) | 琛ュ叏妯″潡闂磋繛鎺ュ苟鍚堝苟缃戣〃 |
+| 06 | [steps/06-netlist-merge/spec.md](steps/06-netlist-merge/spec.md) | 琛ュ叏妯″潡闂磋繛鎺ュ苟鍚堝苟缃戣〃 |
 | 07 | [steps/07-schematic-design/spec.md](steps/07-schematic-design/spec.md) | 缁樺埗骞舵牎楠屽師鐞嗗浘 |
 
 鍑犱綍鏍￠獙宸ュ叿鐨勮緭鍏ヨ緭鍑轰笌閫€鍑虹爜瑙?[utils/README.md](utils/README.md)銆?

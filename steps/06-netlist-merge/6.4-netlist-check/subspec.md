@@ -17,7 +17,7 @@
 - 步骤 06 `rules.md`
 - 步骤 05 `5.3-netlist/NETLIST-FORMAT.md`
 
-> 本子步骤产出统一写入**本步骤产物目录**下的 `<工程工作路径>/steps/06-schematic-drawing/`（见宪章 C-7）。
+> 本子步骤产出统一写入**本步骤产物目录**下的 `<工程工作路径>/steps/06-netlist-merge/`（见宪章 C-7）。
 
 ## 产出
 

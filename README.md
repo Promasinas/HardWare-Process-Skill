@@ -36,7 +36,7 @@ SKILL/
 |   +-- 03-key-part-selection/重要器件选型（多方案、按用户描述选择）
 |   +-- 04-chip-docs/         主要芯片文档收集与提炼
 |   +-- 05-peripheral-design/ 边缘器件（5.1 规则 / 5.2 类型工艺 / 5.3 网表 / 5.4 自检）
-|   +-- 06-schematic-drawing/ 模块间连接与网表合并（不画图）
+|   +-- 06-netlist-merge/ 模块间连接与网表合并（不画图）
 |   +-- 07-schematic-design/  原理图设计（符号/布局/命名/连线/校验）
 +-- utils/                    可编程校验工具
 ```
