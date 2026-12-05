@@ -9,9 +9,12 @@
   "sheet": {"x0": 60, "y0": 60, "x1": 1110, "y1": 765},
   "L0": 40,
   "blocks": [{"id": "B0", "parent": null, "axis": "v", "cut": 585, "rect": [60, 60, 585, 765]}],
-  "rows":   [{"net": "PWR0_VBUS0_5V", "y": 700, "x1": 200, "x2": 900,
+  "power_nets": ["PWR0_VBUS0_5V", "GND0_PWR0_G"],
+  "rows":   [{"net": "CTRL0_USB0_D+", "y": 700, "x1": 200, "x2": 900,
               "pins": [{"x": 300}, {"x": 800}]}]
 }
+
+电源/地网络不得出现在 rows 中：它们逐点就近放锚点，不用横向导线连接。
 
 退出码：0 = ok，1 = 存在问题项，2 = 输入错误。
 """
@@ -121,11 +124,14 @@ def check_rows(plan):
     if not rows:
         raise ValueError("rows 不能为空")
 
+    power_nets = set(plan.get("power_nets") or [])
     nets = {}
     for r in rows:
         net = r.get("net")
         if net in nets:
             issues.append(f"网络 {net} 出现多条行")
+        if net in power_nets:
+            issues.append(f"电源/地网络 {net} 不得占用横向导线行，应逐点就近放锚点")
         nets[net] = r
         pins = r.get("pins") or []
         if not pins:
@@ -146,7 +152,7 @@ def check_rows(plan):
         if abs(k - round(k)) > 1e-6:
             issues.append(f"行距 {d:.3f} 不是 L0={l0} 的整数倍")
 
-    stats = {"rows": len(rows), "min_pitch": round(min((b - a) for a, b in zip(ys, ys[1:])), 3) if len(ys) > 1 else None}
+    stats = {"rows": len(rows), "power_rows": sum(1 for r in rows if r.get("net") in power_nets), "min_pitch": round(min((b - a) for a, b in zip(ys, ys[1:])), 3) if len(ys) > 1 else None}
     return issues, stats
 
 

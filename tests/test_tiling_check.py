@@ -83,6 +83,14 @@ class RowTests(unittest.TestCase):
         issues, _ = tiling_check.check_rows(sheet_plan([b("B0", [0, 0, 100, 100])], rows))
         self.assertTrue(any("未覆盖引脚范围" in i for i in issues))
 
+    def test_power_net_row_fails(self):
+        rows = [self._row("GND0_PWR0_G", 40, 0, 100, [50])]
+        plan = sheet_plan([b("B0", [0, 0, 100, 100])], rows)
+        plan["power_nets"] = ["GND0_PWR0_G"]
+        issues, stats = tiling_check.check_rows(plan)
+        self.assertTrue(any("不得占用横向导线行" in i for i in issues))
+        self.assertEqual(stats["power_rows"], 1)
+
     def test_duplicate_net_fails(self):
         rows = [self._row("A0_AA0_X", 40, 0, 100, [50]),
                 self._row("A0_AA0_X", 80, 0, 100, [50])]
